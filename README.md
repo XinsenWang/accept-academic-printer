@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="ACCEPT. Academic Acceptance Printer" width="100%" />
+  <a href="./assets/screenshots/shot-1.png">
+    <img src="./assets/screenshots/shot-1.png" alt="ACCEPT. 学术好运打印机实机界面" width="100%" />
+  </a>
 </p>
 
 <h1 align="center">ACCEPT. 学术好运打印机 (AP-01)</h1>
@@ -10,11 +12,38 @@
 
 <p align="center">
   <a href="./promo.html">✨ 宣传官网界面 (Landing Page)</a> ·
+  <a href="#-实机截图">📸 实机截图</a> ·
   <a href="#-核心亮点">🚀 核心亮点</a> ·
   <a href="#-收录出版社与恶搞期刊">📚 113 本期刊目录</a> ·
   <a href="#-快速开始">⚡ 快速开始</a> ·
   <a href="./LICENSE">📄 MIT License</a>
 </p>
+
+---
+
+## 📸 实机截图
+
+> 所有展示画面均为本地运行实拍截图，点击任意图片可查看原图细节。
+
+<table>
+  <tr>
+    <td align="center" width="34%">
+      <a href="./assets/screenshots/shot-2.png">
+        <img src="./assets/screenshots/shot-2.png" alt="实机界面细节 02" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="32%">
+      <a href="./assets/screenshots/shot-3.png">
+        <img src="./assets/screenshots/shot-3.png" alt="实机排版成品 03" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="34%">
+      <a href="./assets/screenshots/shot-4.png">
+        <img src="./assets/screenshots/shot-4.png" alt="实机界面细节 04" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 

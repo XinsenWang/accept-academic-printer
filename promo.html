@@ -159,10 +159,10 @@
 
       /* Hero */
       .hero {
-        padding: 64px 0 72px;
+        padding: 56px 0 64px;
         display: grid;
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-        gap: 44px;
+        grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+        gap: 40px;
         align-items: center;
       }
 
@@ -177,7 +177,7 @@
         border: 1px solid #fecaca;
         padding: 5px 12px;
         border-radius: 999px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
       }
 
       .eyebrow-dot {
@@ -195,7 +195,7 @@
 
       h1 {
         margin: 0 0 18px;
-        font-size: clamp(36px, 5vw, 56px);
+        font-size: clamp(34px, 4.6vw, 52px);
         line-height: 1.08;
         letter-spacing: -0.03em;
       }
@@ -209,24 +209,24 @@
       }
 
       .hero-desc {
-        margin: 0 0 28px;
-        font-size: 17px;
+        margin: 0 0 26px;
+        font-size: 16.5px;
         color: var(--muted);
-        max-width: 560px;
+        max-width: 540px;
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-bottom: 36px;
+        margin-bottom: 32px;
       }
 
       .metrics {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
-        padding-top: 24px;
+        padding-top: 22px;
         border-top: 1px solid var(--line);
       }
 
@@ -243,186 +243,135 @@
         color: var(--muted);
       }
 
-      /* Interactive Mini Printer Showcase */
-      .printer-stage {
+      /* Hero Real Screenshot Stage */
+      .hero-stage {
         background: #1a1918;
-        border-radius: 22px;
-        padding: 20px;
-        color: #fafaf9;
-        box-shadow: 0 28px 60px rgba(20, 20, 19, 0.16);
+        border-radius: 20px;
+        padding: 14px;
+        box-shadow: 0 28px 64px rgba(20, 20, 19, 0.16);
         border: 1px solid #302e2b;
       }
 
-      .printer-head {
+      .stage-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 14px;
+        padding: 2px 6px 12px;
       }
 
-      .printer-lcd {
-        flex: 1;
-        background: #0c1b12;
-        border: 1px solid #166534;
-        border-radius: 8px;
-        padding: 10px 12px;
+      .stage-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .stage-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .stage-dots span:nth-child(1) { background: #ef4444; }
+      .stage-dots span:nth-child(2) { background: #f59e0b; }
+      .stage-dots span:nth-child(3) { background: #22c55e; }
+
+      .stage-label {
         font-family: var(--mono);
         font-size: 11px;
-        line-height: 1.45;
-      }
-
-      .lcd-top {
-        color: #4ade80;
+        color: #a8a29e;
         letter-spacing: 0.04em;
       }
 
-      .lcd-bot {
-        color: #bbf7d0;
-        font-weight: 700;
-      }
-
-      .printer-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 14px;
-      }
-
-      .ptab {
+      .stage-zoom-btn {
         background: #292725;
-        color: #d6d3d1;
-        border: 1px solid #3f3d39;
+        color: #e7e5e4;
+        border: 1px solid #44403c;
         border-radius: 999px;
-        padding: 5px 11px;
-        font-size: 12px;
+        padding: 4px 11px;
         font-family: var(--mono);
+        font-size: 11px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background 0.15s ease, color 0.15s ease;
       }
 
-      .ptab:hover {
-        border-color: #a8a29e;
-        color: #ffffff;
-      }
-
-      .ptab.active {
+      .stage-zoom-btn:hover {
         background: var(--accent);
         border-color: var(--accent);
         color: #ffffff;
-        font-weight: 700;
       }
 
-      .slot {
-        height: 12px;
-        background: #090908;
-        border-radius: 999px;
-        margin-bottom: -6px;
+      .stage-frame {
         position: relative;
-        z-index: 2;
-        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
-      }
-
-      .paper-window {
+        background: #10100f;
+        border-radius: 12px;
         overflow: hidden;
-        padding: 0 10px 6px;
-      }
-
-      .paper-card {
-        background: linear-gradient(180deg, #ffffff 0%, #f8f6f0 100%);
-        color: #141413;
-        border-radius: 4px 4px 10px 10px;
-        padding: 20px 22px 22px;
-        position: relative;
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-        animation: feed 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      @keyframes feed {
-        0% { transform: translateY(-34px); opacity: 0.4; }
-        100% { transform: translateY(0); opacity: 1; }
-      }
-
-      .paper-bar {
-        height: 3px;
-        margin-bottom: 10px;
-        border-radius: 2px;
-      }
-
-      .paper-head-row {
+        aspect-ratio: 16 / 10;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 6px;
+        justify-content: center;
+        cursor: zoom-in;
+        border: 1px solid #292725;
       }
 
-      .paper-journal {
-        font-family: var(--serif);
-        font-size: 22px;
-        font-weight: 700;
-        line-height: 1.1;
+      .stage-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        transition: transform 0.25s ease;
       }
 
-      .paper-pill {
-        font-family: var(--mono);
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 3px;
-        color: #ffffff;
-        white-space: nowrap;
+      .stage-frame:hover img {
+        transform: scale(1.015);
       }
 
-      .paper-meta {
-        font-family: var(--mono);
-        font-size: 10.5px;
-        color: #6b6861;
-        padding-bottom: 10px;
-        margin-bottom: 12px;
-        border-bottom: 1px solid #e5e2d9;
+      .stage-thumbs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
       }
 
-      .paper-title {
-        font-family: var(--serif);
-        font-size: 15px;
-        font-weight: 700;
-        line-height: 1.35;
-        margin: 0 0 8px;
+      .thumb-btn {
+        background: #252321;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        padding: 4px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: left;
       }
 
-      .paper-authors {
-        font-size: 11.5px;
-        color: #57534e;
-        margin: 0 0 12px;
+      .thumb-btn:hover {
+        border-color: #78716c;
       }
 
-      .paper-excerpt {
-        font-size: 12px;
-        line-height: 1.55;
-        color: #292524;
-        background: #f3f1eb;
-        padding: 10px 12px;
+      .thumb-btn.active {
+        border-color: var(--accent);
+        background: #2e2726;
+      }
+
+      .thumb-btn img {
+        width: 100%;
+        height: 54px;
+        object-fit: cover;
         border-radius: 6px;
-        border-left: 3px solid var(--accent);
-        margin: 0;
+        display: block;
       }
 
-      .paper-stamp {
-        position: absolute;
-        right: 18px;
-        bottom: 18px;
-        transform: rotate(-12deg);
-        border: 2px solid var(--accent);
-        color: var(--accent);
-        background: rgba(255, 255, 255, 0.92);
-        padding: 4px 9px;
-        border-radius: 4px;
+      .thumb-btn span {
         font-family: var(--mono);
         font-size: 10px;
-        font-weight: 700;
-        text-align: center;
-        line-height: 1.2;
+        color: #d6d3d1;
+        padding: 0 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       /* Section Styles */
@@ -453,6 +402,94 @@
         margin: 0;
         font-size: clamp(26px, 3.2vw, 36px);
         letter-spacing: -0.02em;
+      }
+
+      .section-sub {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Real Screenshots Gallery */
+      .shot-featured {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 18px;
+        cursor: zoom-in;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .shot-featured:hover,
+      .shot-card:hover {
+        transform: translateY(-2px);
+        border-color: #b8b3a6;
+        box-shadow: 0 16px 36px rgba(20, 20, 19, 0.08);
+      }
+
+      .shot-featured img {
+        width: 100%;
+        display: block;
+        background: #141413;
+      }
+
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .shot-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: zoom-in;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .shot-media {
+        background: #efede6;
+        height: 320px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .shot-media img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 8px 22px rgba(20, 20, 19, 0.12);
+        display: block;
+      }
+
+      .shot-cap {
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .shot-cap-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .shot-cap-meta {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
       }
 
       .filter-bar {
@@ -611,6 +648,66 @@
         color: #ffffff;
       }
 
+      /* Lightbox Modal */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(12, 12, 11, 0.92);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lb-inner {
+        position: relative;
+        max-width: min(1240px, 94vw);
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .lb-inner img {
+        max-width: 100%;
+        max-height: 78vh;
+        border-radius: 12px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        background: #141413;
+      }
+
+      .lb-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #e7e5e4;
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .lb-btn {
+        background: #292725;
+        color: #fafaf9;
+        border: 1px solid #44403c;
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-family: var(--mono);
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .lb-btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
       footer {
         border-top: 1px solid var(--line);
         padding: 36px 0 56px;
@@ -625,13 +722,14 @@
         gap: 14px;
       }
 
-      @media (max-width: 920px) {
+      @media (max-width: 960px) {
         .hero {
           grid-template-columns: 1fr;
           padding: 40px 0 52px;
         }
         .grid-3,
-        .steps {
+        .steps,
+        .shot-grid {
           grid-template-columns: 1fr;
         }
         .metrics {
@@ -651,6 +749,7 @@
           <span class="brand-tag">AP-01 OPEN SOURCE</span>
         </a>
         <nav class="nav-links">
+          <a href="#screenshots">实机截图</a>
           <a href="#catalog">113 本期刊</a>
           <a href="#parody">恶搞顶刊</a>
           <a href="#workflow">核心玩法</a>
@@ -677,7 +776,7 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-accent" id="launch-hero" href="./dist/index.html">立即打开打印机体验</a>
-            <a class="btn btn-outline" href="#quickstart">本地运行 / GitHub Pages 部署</a>
+            <a class="btn btn-outline" href="#screenshots">查看实机截图</a>
           </div>
           <div class="metrics">
             <div>
@@ -699,40 +798,89 @@
           </div>
         </div>
 
-        <!-- LIVE INTERACTIVE PREVIEW PRINTER -->
-        <div class="printer-stage" aria-label="交互式预览打印机">
-          <div class="printer-head">
-            <div class="printer-lcd">
-              <div class="lcd-top" id="lcd-top">REVIEWER #2: FELL ASLEEP</div>
-              <div class="lcd-bot" id="lcd-bot">STATUS: ACCEPTED (0.01s) · RUBBISH</div>
+        <!-- REAL SCREENSHOT HERO SHOWCASE -->
+        <div class="hero-stage" aria-label="真实运行界面预览">
+          <div class="stage-bar">
+            <div class="stage-dots">
+              <span></span><span></span><span></span>
             </div>
+            <div class="stage-label" id="hero-shot-label">REAL CAPTURE 01 / 04</div>
+            <button class="stage-zoom-btn" id="hero-zoom-btn" type="button">查看大图</button>
           </div>
 
-          <div class="printer-tabs" id="preview-tabs">
-            <button class="ptab active" data-key="rubbish">Rubbish</button>
-            <button class="ptab" data-key="elsefear">Elsefear</button>
-            <button class="ptab" data-key="scence">Scence</button>
-            <button class="ptab" data-key="shuikan">水刊学报</button>
-            <button class="ptab" data-key="elsevier">Elsevier 真刊</button>
+          <div class="stage-frame" id="hero-stage-frame" title="点击放大查看原图">
+            <img id="hero-shot-img" src="./assets/screenshots/shot-1.png" alt="ACCEPT. 学术好运打印机实机截图 01" />
           </div>
 
-          <div class="slot"></div>
-          <div class="paper-window">
-            <article class="paper-card" id="paper-card">
-              <div class="paper-bar" id="p-bar" style="background:#dc2626"></div>
-              <div class="paper-head-row">
-                <div class="paper-journal" id="p-journal">rubbish</div>
-                <span class="paper-pill" id="p-pill" style="background:#dc2626">GARBAGE ACCESS</span>
-              </div>
-              <div class="paper-meta" id="p-meta">Impact Factor: 0.0001 (Q4+) · Vol. 404, Issue 99</div>
-              <h3 class="paper-title" id="p-title">Adaptive Multimodal Alignment at 3:00 AM with Seed = 42 and Iced Americano</h3>
-              <p class="paper-authors" id="p-authors">Reviewer #1: Mom (Accept) · Reviewer #2: Fell asleep</p>
-              <p class="paper-excerpt" id="p-excerpt">
-                Despite decades of serious scholarship, nobody had previously tried running the script at 3:00 AM with random seed 42 and calling it a day.
-              </p>
-              <div class="paper-stamp" id="p-stamp">WORKS ON<br />MY MACHINE</div>
-            </article>
+          <div class="stage-thumbs" id="hero-thumbs">
+            <button class="thumb-btn active" type="button" data-idx="0">
+              <img src="./assets/screenshots/shot-1.png" alt="实拍 01" />
+              <span>01 主界面全景</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="1">
+              <img src="./assets/screenshots/shot-2.png" alt="实拍 02" />
+              <span>02 实机特写</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="2">
+              <img src="./assets/screenshots/shot-3.png" alt="实拍 03" />
+              <span>03 成品排版</span>
+            </button>
+            <button class="thumb-btn" type="button" data-idx="3">
+              <img src="./assets/screenshots/shot-4.png" alt="实拍 04" />
+              <span>04 交互细节</span>
+            </button>
           </div>
+        </div>
+      </section>
+
+      <!-- REAL SCREENSHOTS GALLERY -->
+      <section class="section" id="screenshots">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">REAL SCREENSHOTS</div>
+            <h2>真实运行界面实拍</h2>
+          </div>
+          <p class="section-sub">以下全部为本地实机运行截图，点击任意图片可进入全屏原图预览。</p>
+        </div>
+
+        <figure class="shot-featured" style="margin: 0 0 18px;" data-lb-idx="0">
+          <img src="./assets/screenshots/shot-1.png" alt="ACCEPT. 学术好运打印机主界面全屏实拍" loading="lazy" />
+          <figcaption class="shot-cap">
+            <span class="shot-cap-title">01 · 桌面端完整工作台实拍</span>
+            <span class="shot-cap-meta">2560 × 1180 · 点击查看大图</span>
+          </figcaption>
+        </figure>
+
+        <div class="shot-grid">
+          <figure class="shot-card" style="margin: 0;" data-lb-idx="1">
+            <div class="shot-media">
+              <img src="./assets/screenshots/shot-2.png" alt="ACCEPT. 实机运行特写 02" loading="lazy" />
+            </div>
+            <figcaption class="shot-cap">
+              <span class="shot-cap-title">02 · 实机界面特写</span>
+              <span class="shot-cap-meta">点击放大</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;" data-lb-idx="2">
+            <div class="shot-media">
+              <img src="./assets/screenshots/shot-3.png" alt="ACCEPT. 实机排版成品 03" loading="lazy" />
+            </div>
+            <figcaption class="shot-cap">
+              <span class="shot-cap-title">03 · 期刊首页成品实拍</span>
+              <span class="shot-cap-meta">点击放大</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card" style="margin: 0;" data-lb-idx="3">
+            <div class="shot-media">
+              <img src="./assets/screenshots/shot-4.png" alt="ACCEPT. 实机交互细节 04" loading="lazy" />
+            </div>
+            <figcaption class="shot-cap">
+              <span class="shot-cap-title">04 · 交互与输出细节</span>
+              <span class="shot-cap-meta">点击放大</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -883,8 +1031,21 @@
       </div>
     </footer>
 
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="原图预览">
+      <div class="lb-inner">
+        <img id="lb-img" src="" alt="原图预览" />
+        <div class="lb-bar">
+          <button class="lb-btn" id="lb-prev" type="button">← 上一张</button>
+          <span id="lb-caption">01 / 04</span>
+          <button class="lb-btn" id="lb-next" type="button">下一张 →</button>
+          <button class="lb-btn" id="lb-close" type="button">关闭 (ESC)</button>
+        </div>
+      </div>
+    </div>
+
     <script>
-      // Auto-adjust launch link when hosted on GitHub Pages (index.html is in same folder as promo.html) vs local repo root (dist/index.html)
+      // Auto-adjust launch link when hosted on GitHub Pages vs local repo root
       (function () {
         const isHostedOrDist = location.protocol.startsWith("http") || location.pathname.includes("/dist/");
         const target = isHostedOrDist ? "./index.html" : "./dist/index.html";
@@ -892,100 +1053,65 @@
         document.getElementById("launch-hero").setAttribute("href", target);
       })();
 
-      // Interactive mini printer preview switcher
-      const PREVIEWS = {
-        rubbish: {
-          lcdTop: "REVIEWER #2: FELL ASLEEP",
-          lcdBot: "STATUS: ACCEPTED (0.01s) · RUBBISH",
-          color: "#dc2626",
-          journal: "rubbish",
-          pill: "GARBAGE ACCESS",
-          meta: "Impact Factor: 0.0001 (Q4+) · Vol. 404, Issue 99",
-          title: "Adaptive Multimodal Alignment at 3:00 AM with Seed = 42 and Iced Americano",
-          authors: "Reviewer #1: Mom (Accept) · Reviewer #2: Fell asleep",
-          excerpt: "Despite decades of serious scholarship, nobody had previously tried running the script at 3:00 AM with random seed 42 and calling it a day.",
-          stamp: "WORKS ON<br/>MY MACHINE"
-        },
-        elsefear: {
-          lcdTop: "SUBMITTED 23:59:58 -> DESK ACCEPTED",
-          lcdBot: "STATUS: 0 TYPOS CHECKED · ELSEFEAR",
-          color: "#ea580c",
-          journal: "Elsefear",
-          pill: "SCIENCEPANIC",
-          meta: "Elsefear 404 (2026) 100001-LOL · APC: $9,999",
-          title: "Surviving 14 Rounds of Reference Reformatting Without Losing Sanity",
-          authors: "Department of Last-Minute Revisions · p = 0.0499",
-          excerpt: "All experiments were conducted on a single overheating laptop balanced on two textbooks. Reproducibility requires the same lucky mug.",
-          stamp: "0 TYPOS<br/>CHECKED"
-        },
-        scence: {
-          lcdTop: "OUTLIERS DELETED: 11 / 12",
-          lcdBot: "STATUS: PEER VIBED · SCENCE",
-          color: "#b91c1c",
-          journal: "Scence",
-          pill: "AAAAAH!",
-          meta: "QUESTIONABLE RESEARCH · IMPACT FACTOR: -0.42 (Q4 PRO MAX)",
-          title: "Squinting at a Scatter Plot From Across the Room Yields R² = 0.99",
-          authors: "Corresponding author (please don't email)",
-          excerpt: "Reviewer #2 left a 4-page critique that was accidentally routed to the spam folder and interpreted by the editorial office as a thumbs-up.",
-          stamp: "TRUST ME<br/>BRO"
-        },
-        shuikan: {
-          lcdTop: "中图分类号：H2O-250 · 文献标志码：玄",
-          lcdBot: "终审状态：导师说行就行 · 水刊学报",
-          color: "#a61b1b",
-          journal: "水刊学报",
-          pill: "寝室核心",
-          meta: "第 404 卷 第 99 期 · 2026 年 13 月 · 国家熬夜自然科学基金（0 元）",
-          title: "截稿倒计时两秒钟下的随机种子玄学调参与冰美式代谢动力学研究",
-          authors: "1. 凌晨三点冰美式联合实验室 · 【特邀水文 · 三秒终审】",
-          excerpt: "经本刊审稿人一号（作者本人妈妈）与审稿人二号（刚睡醒的室友）双盲快速合议，一致认为标点齐全、字数达标，特此火速录用。",
-          stamp: "H2O CERTIFIED<br/>导师说行就行"
-        },
-        elsevier: {
-          lcdTop: "EDITORIAL DECISION: ACCEPT",
-          lcdBot: "ELSEVIER · BUILDING AND ENVIRONMENT",
-          color: "#007398",
-          journal: "Building and Environment",
-          pill: "SCIENCEDIRECT",
-          meta: "ISSN 0360-1323 · Vol. 268 · Crossmark Verified",
-          title: "Coupling Empirical Thermal Comfort Models with Urban Microclimate Resilience",
-          authors: "Authentic 3-column masthead · ARTICLE INFO & Highlights",
-          excerpt: "忠实还原爱思唯尔 ScienceDirect 真实期刊首页结构，涵盖期刊封面缩略图、ARTICLE INFO 左侧栏、标准摘要与双栏正文字体。",
-          stamp: "AUTHENTIC<br/>LAYOUT"
-        }
-      };
+      // Real screenshots data
+      const SHOTS = [
+        { src: "./assets/screenshots/shot-1.png", title: "01 · 桌面端完整工作台实拍" },
+        { src: "./assets/screenshots/shot-2.png", title: "02 · 实机界面特写" },
+        { src: "./assets/screenshots/shot-3.png", title: "03 · 期刊首页成品实拍" },
+        { src: "./assets/screenshots/shot-4.png", title: "04 · 交互与输出细节" }
+      ];
 
-      const tabs = document.querySelectorAll("#preview-tabs .ptab");
-      const card = document.getElementById("paper-card");
-      tabs.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          tabs.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const d = PREVIEWS[btn.dataset.key];
-          document.getElementById("lcd-top").textContent = d.lcdTop;
-          document.getElementById("lcd-bot").textContent = d.lcdBot;
-          document.getElementById("p-bar").style.background = d.color;
-          document.getElementById("p-journal").textContent = d.journal;
-          const pill = document.getElementById("p-pill");
-          pill.textContent = d.pill;
-          pill.style.background = d.color;
-          document.getElementById("p-meta").textContent = d.meta;
-          document.getElementById("p-title").textContent = d.title;
-          document.getElementById("p-authors").textContent = d.authors;
-          const ex = document.getElementById("p-excerpt");
-          ex.textContent = d.excerpt;
-          ex.style.borderLeftColor = d.color;
-          const st = document.getElementById("p-stamp");
-          st.innerHTML = d.stamp;
-          st.style.color = d.color;
-          st.style.borderColor = d.color;
+      let activeHeroIdx = 0;
+      const heroImg = document.getElementById("hero-shot-img");
+      const heroLabel = document.getElementById("hero-shot-label");
+      const thumbBtns = document.querySelectorAll("#hero-thumbs .thumb-btn");
 
-          // retrigger feed animation
-          card.style.animation = "none";
-          void card.offsetWidth;
-          card.style.animation = "";
-        });
+      function setHeroShot(idx) {
+        activeHeroIdx = idx;
+        heroImg.src = SHOTS[idx].src;
+        heroImg.alt = SHOTS[idx].title;
+        heroLabel.textContent = "REAL CAPTURE 0" + (idx + 1) + " / 0" + SHOTS.length;
+        thumbBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+      }
+
+      thumbBtns.forEach((btn) => {
+        btn.addEventListener("click", () => setHeroShot(Number(btn.dataset.idx)));
+      });
+
+      // Lightbox logic
+      let lbIdx = 0;
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCaption = document.getElementById("lb-caption");
+
+      function openLightbox(idx) {
+        lbIdx = (idx + SHOTS.length) % SHOTS.length;
+        lbImg.src = SHOTS[lbIdx].src;
+        lbImg.alt = SHOTS[lbIdx].title;
+        lbCaption.textContent = SHOTS[lbIdx].title + " (" + (lbIdx + 1) + "/" + SHOTS.length + ")";
+        lightbox.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+      }
+
+      document.getElementById("hero-stage-frame").addEventListener("click", () => openLightbox(activeHeroIdx));
+      document.getElementById("hero-zoom-btn").addEventListener("click", () => openLightbox(activeHeroIdx));
+      document.querySelectorAll("[data-lb-idx]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(Number(el.dataset.lbIdx)));
+      });
+      document.getElementById("lb-prev").addEventListener("click", () => openLightbox(lbIdx - 1));
+      document.getElementById("lb-next").addEventListener("click", () => openLightbox(lbIdx + 1));
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+        if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
       });
 
       // Catalog filter
