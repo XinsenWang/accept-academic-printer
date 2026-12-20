@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output (optional: comment out if you want to commit dist/index.html)
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor & OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local env & temp artifacts
+.env
+.env.local
+Microsoft/

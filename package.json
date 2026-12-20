@@ -1,0 +1,48 @@
+{
+  "name": "accept-academic-printer",
+  "version": "1.0.0",
+  "description": "ACCEPT. AP-01 — Interactive Academic Acceptance Printer featuring 113 journals across 12 authentic publisher layouts and 15 hilarious parody journals.",
+  "license": "MIT",
+  "keywords": [
+    "academic",
+    "journal",
+    "printer",
+    "research",
+    "parody",
+    "react",
+    "vite",
+    "tailwind"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/share-tech-mono": "^5.3.1",
+    "@fontsource/silkscreen": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "clsx": "2.1.1",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.94.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}

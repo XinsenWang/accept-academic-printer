@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACCEPT. 学术好运打印机 — 开源项目宣传页</title>
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #ffffff;
+        --surface-2: #edeae0;
+        --ink: #141413;
+        --muted: #5c5a54;
+        --line: #d9d5c9;
+        --accent: #dc2626;
+        --accent-soft: #fef2f2;
+        --green: #16a34a;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        --serif: Georgia, "Songti SC", "SimSun", serif;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Top Nav */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(246, 244, 238, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .brand-word {
+        font-family: var(--serif);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-word span {
+        color: var(--accent);
+      }
+
+      .brand-tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 3px 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        background: var(--surface);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 14px;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: #2c2b28;
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-accent:hover {
+        background: #b91c1c;
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--line);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--ink);
+      }
+
+      /* Container */
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 64px 0 72px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 44px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid #fecaca;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 20px;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: pulse 1.8s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.85); }
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(36px, 5vw, 56px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      h1 .serif {
+        font-family: var(--serif);
+      }
+
+      h1 .red {
+        color: var(--accent);
+      }
+
+      .hero-desc {
+        margin: 0 0 28px;
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 560px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 36px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      .metric-val {
+        font-family: var(--mono);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+
+      .metric-lbl {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Interactive Mini Printer Showcase */
+      .printer-stage {
+        background: #1a1918;
+        border-radius: 22px;
+        padding: 20px;
+        color: #fafaf9;
+        box-shadow: 0 28px 60px rgba(20, 20, 19, 0.16);
+        border: 1px solid #302e2b;
+      }
+
+      .printer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .printer-lcd {
+        flex: 1;
+        background: #0c1b12;
+        border: 1px solid #166534;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.45;
+      }
+
+      .lcd-top {
+        color: #4ade80;
+        letter-spacing: 0.04em;
+      }
+
+      .lcd-bot {
+        color: #bbf7d0;
+        font-weight: 700;
+      }
+
+      .printer-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .ptab {
+        background: #292725;
+        color: #d6d3d1;
+        border: 1px solid #3f3d39;
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 12px;
+        font-family: var(--mono);
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .ptab:hover {
+        border-color: #a8a29e;
+        color: #ffffff;
+      }
+
+      .ptab.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      .slot {
+        height: 12px;
+        background: #090908;
+        border-radius: 999px;
+        margin-bottom: -6px;
+        position: relative;
+        z-index: 2;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9);
+      }
+
+      .paper-window {
+        overflow: hidden;
+        padding: 0 10px 6px;
+      }
+
+      .paper-card {
+        background: linear-gradient(180deg, #ffffff 0%, #f8f6f0 100%);
+        color: #141413;
+        border-radius: 4px 4px 10px 10px;
+        padding: 20px 22px 22px;
+        position: relative;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        animation: feed 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes feed {
+        0% { transform: translateY(-34px); opacity: 0.4; }
+        100% { transform: translateY(0); opacity: 1; }
+      }
+
+      .paper-bar {
+        height: 3px;
+        margin-bottom: 10px;
+        border-radius: 2px;
+      }
+
+      .paper-head-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .paper-journal {
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .paper-pill {
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 3px;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .paper-meta {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: #6b6861;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #e5e2d9;
+      }
+
+      .paper-title {
+        font-family: var(--serif);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 0 0 8px;
+      }
+
+      .paper-authors {
+        font-size: 11.5px;
+        color: #57534e;
+        margin: 0 0 12px;
+      }
+
+      .paper-excerpt {
+        font-size: 12px;
+        line-height: 1.55;
+        color: #292524;
+        background: #f3f1eb;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border-left: 3px solid var(--accent);
+        margin: 0;
+      }
+
+      .paper-stamp {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        transform: rotate(-12deg);
+        border: 2px solid var(--accent);
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.92);
+        padding: 4px 9px;
+        border-radius: 4px;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.2;
+      }
+
+      /* Section Styles */
+      .section {
+        padding: 64px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .section-kicker {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .section h2 {
+        margin: 0;
+        font-size: clamp(26px, 3.2vw, 36px);
+        letter-spacing: -0.02em;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .filter-btn.active {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #ffffff;
+      }
+
+      /* Cards Grid */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: #b8b3a6;
+        box-shadow: 0 12px 28px rgba(20, 20, 19, 0.06);
+      }
+
+      .card-tag {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+      }
+
+      .tag-real {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+
+      .tag-parody {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 17px;
+      }
+
+      .card p {
+        margin: 0 0 12px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .pill {
+        font-size: 11.5px;
+        font-family: var(--mono);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 2px 8px;
+        border-radius: 999px;
+        color: var(--ink);
+      }
+
+      /* Workflow Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .step-num {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+
+      /* Quick Start Terminal */
+      .code-box {
+        background: #141413;
+        color: #f5f5f4;
+        border-radius: 16px;
+        padding: 22px 24px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        position: relative;
+        overflow-x: auto;
+      }
+
+      .code-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid #262523;
+      }
+
+      .code-row:last-child {
+        border-bottom: none;
+      }
+
+      .code-cmd {
+        color: #e7e5e4;
+      }
+
+      .code-cmd span {
+        color: #4ade80;
+        margin-right: 8px;
+      }
+
+      .copy-btn {
+        background: #292725;
+        color: #d6d3d1;
+        border: 1px solid #44403c;
+        border-radius: 8px;
+        padding: 4px 10px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        background: #3f3d39;
+        color: #ffffff;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 36px 0 56px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .foot-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      @media (max-width: 920px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 40px 0 52px;
+        }
+        .grid-3,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#">
+          <span class="brand-word">ACCEPT<span>.</span></span>
+          <span class="brand-tag">AP-01 OPEN SOURCE</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#catalog">113 本期刊</a>
+          <a href="#parody">恶搞顶刊</a>
+          <a href="#workflow">核心玩法</a>
+          <a href="#quickstart">快速部署</a>
+        </nav>
+        <a class="btn btn-accent" id="launch-top" href="./dist/index.html">启动打印机 →</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            MIT OPEN SOURCE · REACT 19 + CANVAS 2D
+          </div>
+          <h1>
+            给科研人的<br />
+            <span class="serif">赛博顶刊</span><span class="red">录用打印机</span>
+          </h1>
+          <p class="hero-desc">
+            输入期刊名自动匹配 <strong>12 大真实出版社</strong>高仿首页版式，还能一键切换 <strong>15 本恶搞顶刊</strong>（Rubbish、Scence、Elsefear、Sell、水刊学报）。走完审稿人二号睡着流程，现场吐纸并导出正反面高清纪念卡。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" id="launch-hero" href="./dist/index.html">立即打开打印机体验</a>
+            <a class="btn btn-outline" href="#quickstart">本地运行 / GitHub Pages 部署</a>
+          </div>
+          <div class="metrics">
+            <div>
+              <div class="metric-val">113</div>
+              <div class="metric-lbl">内置可检索期刊</div>
+            </div>
+            <div>
+              <div class="metric-val">12</div>
+              <div class="metric-lbl">真实出版社版式</div>
+            </div>
+            <div>
+              <div class="metric-val">15</div>
+              <div class="metric-lbl">恶搞顶刊彩蛋</div>
+            </div>
+            <div>
+              <div class="metric-val">0 KB</div>
+              <div class="metric-lbl">服务端依赖（纯前端）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE PREVIEW PRINTER -->
+        <div class="printer-stage" aria-label="交互式预览打印机">
+          <div class="printer-head">
+            <div class="printer-lcd">
+              <div class="lcd-top" id="lcd-top">REVIEWER #2: FELL ASLEEP</div>
+              <div class="lcd-bot" id="lcd-bot">STATUS: ACCEPTED (0.01s) · RUBBISH</div>
+            </div>
+          </div>
+
+          <div class="printer-tabs" id="preview-tabs">
+            <button class="ptab active" data-key="rubbish">Rubbish</button>
+            <button class="ptab" data-key="elsefear">Elsefear</button>
+            <button class="ptab" data-key="scence">Scence</button>
+            <button class="ptab" data-key="shuikan">水刊学报</button>
+            <button class="ptab" data-key="elsevier">Elsevier 真刊</button>
+          </div>
+
+          <div class="slot"></div>
+          <div class="paper-window">
+            <article class="paper-card" id="paper-card">
+              <div class="paper-bar" id="p-bar" style="background:#dc2626"></div>
+              <div class="paper-head-row">
+                <div class="paper-journal" id="p-journal">rubbish</div>
+                <span class="paper-pill" id="p-pill" style="background:#dc2626">GARBAGE ACCESS</span>
+              </div>
+              <div class="paper-meta" id="p-meta">Impact Factor: 0.0001 (Q4+) · Vol. 404, Issue 99</div>
+              <h3 class="paper-title" id="p-title">Adaptive Multimodal Alignment at 3:00 AM with Seed = 42 and Iced Americano</h3>
+              <p class="paper-authors" id="p-authors">Reviewer #1: Mom (Accept) · Reviewer #2: Fell asleep</p>
+              <p class="paper-excerpt" id="p-excerpt">
+                Despite decades of serious scholarship, nobody had previously tried running the script at 3:00 AM with random seed 42 and calling it a day.
+              </p>
+              <div class="paper-stamp" id="p-stamp">WORKS ON<br />MY MACHINE</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG -->
+      <section class="section" id="catalog">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">PUBLISHER ENGINE</div>
+            <h2>真实顶刊名社 × 恶搞整活全家桶</h2>
+          </div>
+          <div class="filter-bar" id="catalog-filters">
+            <button class="filter-btn active" data-filter="all">全部展示</button>
+            <button class="filter-btn" data-filter="real">真实出版社 (12)</button>
+            <button class="filter-btn" data-filter="parody">恶搞顶刊 (15 本)</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="catalog-grid">
+          <div class="card" data-type="real">
+            <span class="card-tag tag-real">ELSEVIER · SCIENCEDIRECT</span>
+            <h3>爱思唯尔经典三栏报头</h3>
+            <p>还原 ScienceDirect 首页标志性左中右三栏抬头、封面缩略图、Crossmark 徽章与 ARTICLE INFO 栏。</p>
+            <div class="pills">
+              <span class="pill">Building and Environment</span>
+              <span class="pill">Energy &amp; Buildings</span>
+              <span class="pill">The Lancet</span>
+            </div>
+          </div>
+
+          <div class="card" data-type="real">
+            <span class="card-tag tag-real">NATURE / SCIENCE / CELL</span>
+            <h3>CNS 顶刊专属排版</h3>
+            <p>分别还原 Nature 小写衬线报头与红线、Science/AAAS 双栏新闻感版头、Cell Press 绿标与 Highlights。</p>
+            <div class="pills">
+              <span class="pill">Nature</span>
+              <span class="pill">Nature Cities</span>
+              <span class="pill">Science</span>
+              <span class="pill">Cell</span>
+            </div>
+          </div>
+
+          <div class="card" data-type="real">
+            <span class="card-tag tag-real">IEEE / ACM / SPRINGER / WILEY</span>
+            <h3>理工科与综合权威大社</h3>
+            <p>覆盖 IEEE Transactions、ACM 顶会、Springer Nature、Wiley、ACS、MDPI、OpenReview 等 98 本真刊。</p>
+            <div class="pills">
+              <span class="pill">IEEE TPAMI</span>
+              <span class="pill">JACS</span>
+              <span class="pill">ICLR / NeurIPS</span>
+            </div>
+          </div>
+
+          <div class="card" data-type="real">
+            <span class="card-tag tag-real">CNKI · 中文核心</span>
+            <h3>中文核心知网双线报头</h3>
+            <p>精准还原中文核心期刊的红字双线刊头、卷期年月、中图分类号、双栏正文与经典圆形红章。</p>
+            <div class="pills">
+              <span class="pill">建筑学报</span>
+              <span class="pill">计算机学报</span>
+              <span class="pill">中国科学</span>
+            </div>
+          </div>
+
+          <div class="card" data-type="parody" id="parody">
+            <span class="card-tag tag-parody">PARODY · RUBBISH / SCENCE</span>
+            <h3>英文恶搞顶刊（CNS 山寨系）</h3>
+            <p>高仿顶刊视觉却满屏学术自嘲梗：IF -0.42、审稿人二号睡着、MS Paint 手绘 Graphical Abstract。</p>
+            <div class="pills">
+              <span class="pill">Rubbish</span>
+              <span class="pill">Scence</span>
+              <span class="pill">Elsefear</span>
+              <span class="pill">Sell</span>
+            </div>
+          </div>
+
+          <div class="card" data-type="parody">
+            <span class="card-tag tag-parody">PARODY · 中文水刊系</span>
+            <h3>中文科研人精神状态专刊</h3>
+            <p>寝室核心、第 404 卷第 99 期、国家熬夜自然科学基金（资助金额 0 元，自费冰美式）、导师说行就行认证。</p>
+            <div class="pills">
+              <span class="pill">水刊学报</span>
+              <span class="pill">摸鱼科学</span>
+              <span class="pill">凌晨三点研究</span>
+              <span class="pill">导师说行就行</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKFLOW -->
+      <section class="section" id="workflow">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">EXPERIENCE</div>
+            <h2>三步完成一次赛博录用仪式</h2>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="card">
+            <div class="step-num">STEP 01</div>
+            <h3>输入期刊名自动匹配</h3>
+            <p>无需手动翻找模板，输入任意中英文期刊名或缩写（甚至输入「垃圾」「水刊」「摸鱼」），自动命中对应出版社版式与 ISSN / DOI 规则。</p>
+          </div>
+          <div class="card">
+            <div class="step-num">STEP 02</div>
+            <h3>LCD 审稿吐纸动画</h3>
+            <p>按下打印键，复古 AP-01 打印机屏幕依次闪过查重、审稿人一/二号意见与终审决议，伴随纸张匀速吐出动效。</p>
+          </div>
+          <div class="card">
+            <div class="step-num">STEP 03</div>
+            <h3>正反翻转与高清导出</h3>
+            <p>正面是高仿顶刊第一页，翻面是带红章的主编录用决策信，支持一键导出高清 PNG 留念或分享小红书 / 朋友圈。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUICKSTART -->
+      <section class="section" id="quickstart">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">OPEN SOURCE</div>
+            <h2>三行命令本地运行，或一键托管 GitHub Pages</h2>
+          </div>
+        </div>
+
+        <div class="code-box">
+          <div class="code-row">
+            <div class="code-cmd"><span>$</span>npm install</div>
+            <button class="copy-btn" data-copy="npm install">Copy</button>
+          </div>
+          <div class="code-row">
+            <div class="code-cmd"><span>$</span>npm run dev</div>
+            <button class="copy-btn" data-copy="npm run dev">Copy</button>
+          </div>
+          <div class="code-row">
+            <div class="code-cmd"><span>$</span>npm run build</div>
+            <button class="copy-btn" data-copy="npm run build">Copy</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <div><strong>ACCEPT. 学术好运打印机 (AP-01)</strong> · MIT License · 纯属科研娱乐与纪念，祝你早日真发顶刊。</div>
+        <div>Built with React 19, TypeScript, Tailwind CSS v4 &amp; Canvas 2D</div>
+      </div>
+    </footer>
+
+    <script>
+      // Auto-adjust launch link when hosted on GitHub Pages (index.html is in same folder as promo.html) vs local repo root (dist/index.html)
+      (function () {
+        const isHostedOrDist = location.protocol.startsWith("http") || location.pathname.includes("/dist/");
+        const target = isHostedOrDist ? "./index.html" : "./dist/index.html";
+        document.getElementById("launch-top").setAttribute("href", target);
+        document.getElementById("launch-hero").setAttribute("href", target);
+      })();
+
+      // Interactive mini printer preview switcher
+      const PREVIEWS = {
+        rubbish: {
+          lcdTop: "REVIEWER #2: FELL ASLEEP",
+          lcdBot: "STATUS: ACCEPTED (0.01s) · RUBBISH",
+          color: "#dc2626",
+          journal: "rubbish",
+          pill: "GARBAGE ACCESS",
+          meta: "Impact Factor: 0.0001 (Q4+) · Vol. 404, Issue 99",
+          title: "Adaptive Multimodal Alignment at 3:00 AM with Seed = 42 and Iced Americano",
+          authors: "Reviewer #1: Mom (Accept) · Reviewer #2: Fell asleep",
+          excerpt: "Despite decades of serious scholarship, nobody had previously tried running the script at 3:00 AM with random seed 42 and calling it a day.",
+          stamp: "WORKS ON<br/>MY MACHINE"
+        },
+        elsefear: {
+          lcdTop: "SUBMITTED 23:59:58 -> DESK ACCEPTED",
+          lcdBot: "STATUS: 0 TYPOS CHECKED · ELSEFEAR",
+          color: "#ea580c",
+          journal: "Elsefear",
+          pill: "SCIENCEPANIC",
+          meta: "Elsefear 404 (2026) 100001-LOL · APC: $9,999",
+          title: "Surviving 14 Rounds of Reference Reformatting Without Losing Sanity",
+          authors: "Department of Last-Minute Revisions · p = 0.0499",
+          excerpt: "All experiments were conducted on a single overheating laptop balanced on two textbooks. Reproducibility requires the same lucky mug.",
+          stamp: "0 TYPOS<br/>CHECKED"
+        },
+        scence: {
+          lcdTop: "OUTLIERS DELETED: 11 / 12",
+          lcdBot: "STATUS: PEER VIBED · SCENCE",
+          color: "#b91c1c",
+          journal: "Scence",
+          pill: "AAAAAH!",
+          meta: "QUESTIONABLE RESEARCH · IMPACT FACTOR: -0.42 (Q4 PRO MAX)",
+          title: "Squinting at a Scatter Plot From Across the Room Yields R² = 0.99",
+          authors: "Corresponding author (please don't email)",
+          excerpt: "Reviewer #2 left a 4-page critique that was accidentally routed to the spam folder and interpreted by the editorial office as a thumbs-up.",
+          stamp: "TRUST ME<br/>BRO"
+        },
+        shuikan: {
+          lcdTop: "中图分类号：H2O-250 · 文献标志码：玄",
+          lcdBot: "终审状态：导师说行就行 · 水刊学报",
+          color: "#a61b1b",
+          journal: "水刊学报",
+          pill: "寝室核心",
+          meta: "第 404 卷 第 99 期 · 2026 年 13 月 · 国家熬夜自然科学基金（0 元）",
+          title: "截稿倒计时两秒钟下的随机种子玄学调参与冰美式代谢动力学研究",
+          authors: "1. 凌晨三点冰美式联合实验室 · 【特邀水文 · 三秒终审】",
+          excerpt: "经本刊审稿人一号（作者本人妈妈）与审稿人二号（刚睡醒的室友）双盲快速合议，一致认为标点齐全、字数达标，特此火速录用。",
+          stamp: "H2O CERTIFIED<br/>导师说行就行"
+        },
+        elsevier: {
+          lcdTop: "EDITORIAL DECISION: ACCEPT",
+          lcdBot: "ELSEVIER · BUILDING AND ENVIRONMENT",
+          color: "#007398",
+          journal: "Building and Environment",
+          pill: "SCIENCEDIRECT",
+          meta: "ISSN 0360-1323 · Vol. 268 · Crossmark Verified",
+          title: "Coupling Empirical Thermal Comfort Models with Urban Microclimate Resilience",
+          authors: "Authentic 3-column masthead · ARTICLE INFO & Highlights",
+          excerpt: "忠实还原爱思唯尔 ScienceDirect 真实期刊首页结构，涵盖期刊封面缩略图、ARTICLE INFO 左侧栏、标准摘要与双栏正文字体。",
+          stamp: "AUTHENTIC<br/>LAYOUT"
+        }
+      };
+
+      const tabs = document.querySelectorAll("#preview-tabs .ptab");
+      const card = document.getElementById("paper-card");
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabs.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const d = PREVIEWS[btn.dataset.key];
+          document.getElementById("lcd-top").textContent = d.lcdTop;
+          document.getElementById("lcd-bot").textContent = d.lcdBot;
+          document.getElementById("p-bar").style.background = d.color;
+          document.getElementById("p-journal").textContent = d.journal;
+          const pill = document.getElementById("p-pill");
+          pill.textContent = d.pill;
+          pill.style.background = d.color;
+          document.getElementById("p-meta").textContent = d.meta;
+          document.getElementById("p-title").textContent = d.title;
+          document.getElementById("p-authors").textContent = d.authors;
+          const ex = document.getElementById("p-excerpt");
+          ex.textContent = d.excerpt;
+          ex.style.borderLeftColor = d.color;
+          const st = document.getElementById("p-stamp");
+          st.innerHTML = d.stamp;
+          st.style.color = d.color;
+          st.style.borderColor = d.color;
+
+          // retrigger feed animation
+          card.style.animation = "none";
+          void card.offsetWidth;
+          card.style.animation = "";
+        });
+      });
+
+      // Catalog filter
+      const fBtns = document.querySelectorAll("#catalog-filters .filter-btn");
+      const cards = document.querySelectorAll("#catalog-grid .card");
+      fBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          fBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+          cards.forEach((c) => {
+            c.style.display = f === "all" || c.dataset.type === f ? "" : "none";
+          });
+        });
+      });
+
+      // Copy CLI buttons
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            const orig = btn.textContent;
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = orig), 1400);
+          } catch {
+            btn.textContent = "Done";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
